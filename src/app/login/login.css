@@ -1,0 +1,529 @@
+
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 58% 42%;
+  background: #fff8f0;
+  color: #102f24;
+  font-family: inherit;
+}
+
+/* LEFT: restaurant food photography */
+
+.login-visual {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 65px 7%;
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(15, 25, 17, 0.68),
+      rgba(15, 25, 17, 0.12)
+    ),
+    url("/images/Warm%20Upscale%20Restaurant%20Dining%20Scene.png");
+  background-size: cover;
+  background-position: center;
+  color: #fff8f0;
+}
+
+.login-visual-content {
+  width: 100%;
+  max-width: 650px;
+  position: relative;
+  z-index: 1;
+}
+
+.login-brand {
+  display: inline-flex;
+  margin-bottom: 48px;
+}
+
+.login-brand img {
+  width: 260px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.login-headline h1 {
+  margin: 0;
+  font-size: clamp(36px, 4vw, 65px);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -1.8px;
+}
+
+.login-headline h1 span {
+  color: #ff604c;
+}
+
+.login-accent-line {
+  width: 62px;
+  height: 4px;
+  background: #ff604c;
+  margin: 24px 0 18px;
+}
+
+.login-tagline {
+  font-size: 21px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.login-description {
+  max-width: 430px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: rgba(255, 248, 240, 0.9);
+  margin: 0;
+}
+
+.login-features {
+  display: flex;
+  gap: 30px;
+  margin-top: 38px;
+}
+
+.login-feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 105px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.login-feature-icon {
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(255, 248, 240, 0.8);
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.login-feature-icon svg {
+  width: 27px;
+  height: 27px;
+  stroke-width: 1.7;
+}
+
+/* RIGHT: login panel */
+
+.login-form-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 30px;
+  background: #fff8f0;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 500px;
+  padding: 20px 0;
+}
+
+.login-card-brand {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.login-card-brand img {
+  width: 230px;
+  max-width: 80%;
+  height: auto;
+  object-fit: contain;
+}
+
+.login-card-heading {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-card-heading h2 {
+  font-size: 35px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  color: #123e2c;
+  font-weight: 700;
+}
+
+.login-card-heading p {
+  font-size: 15px;
+  color: #5f665f;
+  margin: 0;
+}
+
+/* Inputs */
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.login-input-group {
+  height: 61px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 0 18px;
+  border: 1px solid #d9d8d1;
+  border-radius: 15px;
+  background: #fffdfb;
+  transition: border-color 0.2s ease;
+}
+
+.login-input-group:focus-within {
+  border-color: #123e2c;
+}
+
+.login-input-icon {
+  width: 21px;
+  height: 21px;
+  color: #123e2c;
+  flex-shrink: 0;
+}
+
+.login-input-group input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #102f24;
+  font: inherit;
+  font-size: 15px;
+}
+
+.login-input-group input::placeholder {
+  color: #777b76;
+}
+
+.login-password-toggle {
+  border: none;
+  background: transparent;
+  color: #6d746e;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.login-password-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Remember me and forgot password */
+
+.login-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.login-remember {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.login-remember input,
+.login-terms input {
+  width: 17px;
+  height: 17px;
+  accent-color: #123e2c;
+  flex-shrink: 0;
+}
+
+.login-options a,
+.login-terms a {
+  color: #e94f3e;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-options a:hover,
+.login-terms a:hover {
+  text-decoration: underline;
+}
+
+/* Terms agreement */
+
+.login-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #626962;
+  margin-top: -3px;
+}
+
+.login-terms input {
+  margin-top: 2px;
+}
+
+/* Main sign-in button */
+
+.login-submit {
+  width: 100%;
+  height: 60px;
+  border: none;
+  border-radius: 15px;
+  background: #123e2c;
+  color: #fff8f0;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.login-submit:hover {
+  background: #0c3021;
+}
+
+/* Divider */
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #6c716b;
+  margin: 0;
+}
+
+.login-divider span {
+  height: 1px;
+  flex: 1;
+  background: #d9d8d1;
+}
+
+.login-divider p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Restaurant access button */
+
+.login-restaurant-button {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid #123e2c;
+  border-radius: 15px;
+  color: #123e2c;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.login-restaurant-button:hover {
+  background: #edf2ed;
+}
+
+.login-restaurant-button svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Registration link */
+
+.login-register {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  font-size: 14px;
+  color: #626962;
+  margin: 8px 0 0;
+}
+
+.login-register a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #e94f3e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-register a:hover {
+  text-decoration: underline;
+}
+
+.login-register-arrow {
+  font-size: 25px;
+  line-height: 0.8;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 950px) {
+  .login-page {
+    grid-template-columns: 48% 52%;
+  }
+
+  .login-visual {
+    padding: 45px 7%;
+  }
+
+  .login-features {
+    gap: 12px;
+  }
+
+  .login-feature {
+    width: 90px;
+    font-size: 12px;
+  }
+
+  .login-feature-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .login-feature-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .login-form-section {
+    padding: 35px 22px;
+  }
+}
+
+@media (max-width: 700px) {
+  .login-page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .login-visual {
+    min-height: 390px;
+    padding: 35px 25px;
+    background-position: center;
+  }
+
+  .login-brand {
+    margin-bottom: 28px;
+  }
+
+  .login-brand img {
+    width: 190px;
+  }
+
+  .login-headline h1 {
+    font-size: 37px;
+  }
+
+  .login-tagline {
+    font-size: 17px;
+  }
+
+  .login-description {
+    font-size: 14px;
+    max-width: 330px;
+  }
+
+  .login-features {
+    gap: 17px;
+    margin-top: 25px;
+  }
+
+  .login-feature {
+    width: 85px;
+    font-size: 11px;
+  }
+
+  .login-feature-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+
+  .login-feature-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .login-form-section {
+    min-height: auto;
+    padding: 35px 22px 45px;
+  }
+
+  .login-card {
+    max-width: 440px;
+  }
+
+  .login-card-brand {
+    margin-bottom: 25px;
+  }
+
+  .login-card-brand img {
+    width: 190px;
+  }
+
+  .login-card-heading h2 {
+    font-size: 29px;
+  }
+
+  .login-card-heading p {
+    font-size: 13px;
+  }
+
+  .login-input-group {
+    height: 55px;
+    border-radius: 12px;
+  }
+
+  .login-submit {
+    height: 55px;
+    border-radius: 12px;
+  }
+
+  .login-restaurant-button {
+    min-height: 53px;
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .login-visual {
+    min-height: 360px;
+    padding: 28px 20px;
+  }
+
+  .login-headline h1 {
+    font-size: 32px;
+  }
+
+  .login-features {
+    gap: 8px;
+  }
+
+  .login-feature {
+    width: 78px;
+  }
+
+  .login-options {
+    font-size: 12px;
+  }
+}

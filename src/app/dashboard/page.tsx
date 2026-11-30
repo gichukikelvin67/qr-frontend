@@ -1,456 +1,519 @@
 
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
+import { useMemo, useState } from "react";
 import {
-  getAnalyticsOverview,
-  type AnalyticsOverview,
-} from "@/services/analytics.service";
-import { ApiError } from "@/lib/api";
-import {
-  LayoutDashboard,
-  ShoppingCart,
-  ClipboardList,
-  Table2,
+  ShoppingBag,
+  Banknote,
+  Armchair,
+  Clock3,
+  MoreHorizontal,
   ChefHat,
-  Wine,
-  Utensils,
-  Boxes,
-  CreditCard,
-  Users,
-  UserRoundCog,
-  ChartNoAxesCombined,
-  Star,
-  Settings,
-  Headset,
+  Timer,
+  RefreshCw,
 } from "lucide-react";
 
-const navigation = [
-  {
-    heading: "WORKSPACE",
-    items: [
-      { label: "Overview", href: "/dashboard", icon: LayoutDashboard, active: true },
-      { label: "Point of sale", href: "/pos", icon: ShoppingCart },
-      { label: "Orders", href: "/orders", icon: ClipboardList },
-      { label: "Tables", href: "/tables", icon: Table2 },
-    ],
-  },
-  {
-    heading: "OPERATIONS",
-    items: [
-      { label: "Kitchen display", href: "/kitchen", icon: ChefHat },
-      { label: "Bar orders", href: "/bar", icon: Wine },
-      { label: "Menu management", href: "/menu", icon: Utensils },
-      { label: "Inventory", href: "/inventory", icon: Boxes },
-      { label: "Payments", href: "/payments", icon: CreditCard },
-    ],
-  },
-  {
-    heading: "MANAGEMENT",
-    items: [
-      { label: "Customers", href: "/customers", icon: Users },
-      { label: "Employees", href: "/employees", icon: UserRoundCog },
-      { label: "Analytics", href: "/analytics", icon: ChartNoAxesCombined },
-      { label: "Ratings", href: "/ratings", icon: Star },
-      { label: "Settings", href: "/settings", icon: Settings },
-    ],
-  },
-];
+import DashboardSidebar from "./components/DashboardSidebar";
+import DashboardHeader from "./components/DashboardHeader";
+import { useDashboard } from "@/hooks/use-dashboard";
 
-function formatKES(value: number): string {
+import "./dashboard.css";
+
+function formatCurrency(value: number | string | null | undefined) {
+  const amount = Number(value ?? 0);
+
   return new Intl.NumberFormat("en-KE", {
     style: "currency",
     currency: "KES",
-    maximumFractionDigits: 2,
-  }).format(value);
+    maximumFractionDigits: 0,
+  }).format(Number.isFinite(amount) ? amount : 0);
 }
 
-function formatNumber(value: number): string {
-  return new Intl.NumberFormat("en-KE").format(value);
+function formatDate(date: string) {
+  return new Date(date).toLocaleDateString("en-KE", {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
-function formatPeriod(period: AnalyticsOverview["period"]): string {
-  if (!period.from || !period.to) {
-    return "Reporting period unavailable";
-  }
-
-  return `${period.from} — ${period.to}`;
+function getKenyaDate() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Nairobi",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
 }
 
-function MetricCard({
-  label,
-  value,
-  description,
-}: {
-  label: string;
-  value: string;
-  description: string;
-}) {
-  return (
-    <article className="metricCard">
-      <span className="metricLabel">{label}</span>
-      <strong className="metricValue">{value}</strong>
-      <span className="metricDescription">{description}</span>
-    </article>
-  );
-}
-
-function DashboardSkeleton() {
-  return (
-    <>
-      {[1, 2, 3, 4].map((item) => (
-        <div className="metricCard" key={item} aria-hidden="true">
-          <div className="skeletonLabel" />
-          <div className="skeletonValue" />
-          <div className="skeletonDescription" />
-        </div>
-      ))}
-    </>
-  );
+function getStatusClass(status: string) {
+  return status.toLowerCase().replaceAll("_", "-").replaceAll(" ", "-");
 }
 
 export default function DashboardPage() {
-  const [overview, setOverview] = useState<AnalyticsOverview | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  const loadOverview = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  const {
+    tables,
+    orders,
+    kitchenQueue,
+    barQueue,
+    salesTrends,
+    loading,
+    refreshing,
+    error,
+    refresh,
+  } = useDashboard();
 
-    try {
-      const data = await getAnalyticsOverview();
-      setOverview(data);
-    } catch (err) {
-      setOverview(null);
 
-      if (err instanceof ApiError && err.status === 401) {
-        setError("Your session has expired. Please sign in again.");
-      } else if (err instanceof ApiError && err.status === 403) {
-        setError("You do not have permission to view this dashboard.");
-      } else {
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Unable to load dashboard information."
-        );
-      }
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const today = getKenyaDate();
 
-  useEffect(() => {
-    void loadOverview();
-  }, [loadOverview]);
+  const todayOrders = useMemo(
+    () =>
+      orders.filter(
+        (order) =>
+          new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Africa/Nairobi",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+          }).format(new Date(order.createdAt)) === today
+      ),
+    [orders, today]
+  );
+
+  const todayTrend = salesTrends.find(
+    (trend) => trend.date.slice(0, 10) === today
+  );
+
+  const occupiedTables = tables.filter(
+    (table) => table.status === "OCCUPIED"
+  ).length;
+
+  const availableTables = tables.filter(
+    (table) => table.status === "AVAILABLE"
+  ).length;
+
+  const reservedTables = tables.filter(
+    (table) => table.status === "RESERVED"
+  ).length;
+
+  const totalTables = tables.length;
+
+  const occupancy =
+    totalTables > 0
+      ? Math.round((occupiedTables / totalTables) * 100)
+      : 0;
+
+  const activeOrders = orders.filter(
+    (order) =>
+      !["SERVED", "CANCELLED"].includes(order.status)
+  ).length;
+
+  const pendingItems = [...kitchenQueue, ...barQueue].filter(
+    (item) =>
+      item.preparationStatus === "PENDING" ||
+      item.preparationStatus === "PREPARING"
+  ).length;
+
+  const recentOrders = [...orders]
+    .sort(
+      (a, b) =>
+        new Date(b.createdAt).getTime() -
+        new Date(a.createdAt).getTime()
+    )
+    .slice(0, 5);
+
+  const queueItems = [...kitchenQueue, ...barQueue]
+    .sort(
+      (a, b) =>
+        new Date(a.createdAt).getTime() -
+        new Date(b.createdAt).getTime()
+    )
+    .slice(0, 6);
+
+  const maxRevenue = Math.max(
+    ...salesTrends.map((trend) => trend.netRevenue),
+    1
+  );
+
+  const stats = [
+    {
+      title: "Today's Net Revenue",
+      value: formatCurrency(todayTrend?.netRevenue ?? 0),
+      description: "Net revenue recorded today",
+      icon: Banknote,
+    },
+    {
+      title: "Orders Today",
+      value: todayOrders.length.toLocaleString("en-KE"),
+      description: "Orders created today",
+      icon: ShoppingBag,
+    },
+    {
+      title: "Table Occupancy",
+      value: `${occupiedTables} / ${totalTables}`,
+      description: `${occupancy}% currently occupied`,
+      icon: Armchair,
+    },
+    {
+      title: "Active Orders",
+      value: activeOrders.toLocaleString("en-KE"),
+      description: `${pendingItems} items in kitchen and bar`,
+      icon: Clock3,
+    },
+  ];
 
   return (
-    <main className="dashboard">
-      {/* Sidebar */}
-      <aside className="sidebar">
-        <Link href="/dashboard" className="brand" aria-label="LOBII dashboard">
-          <img
-            src="/images/lobii-logo.png"
-            alt="LOBII"
-            className="brandLogo"
-          />
-          <span className="brandName">LOBII</span>
-        </Link>
+    <div
+      className={[
+        "dashboard-layout",
+        collapsed ? "dashboard-sidebar-collapsed" : "",
+      ].join(" ")}
+    >
+      <DashboardSidebar
+        collapsed={collapsed}
+        setCollapsed={setCollapsed}
+        mobileOpen={mobileOpen}
+        setMobileOpen={setMobileOpen}
+      />
 
-        <div className="workspaceLabel">RESTAURANT WORKSPACE</div>
+      <main className="dashboard-main">
+        <DashboardHeader setMobileOpen={setMobileOpen} />
 
-       <nav className="navigation" aria-label="Main navigation">
-  {navigation.map((group) => (
-    <div className="navGroup" key={group.heading}>
-      <span className="navHeading">{group.heading}</span>
-
-      {group.items.map((item) => {
-        const Icon = item.icon;
-
-        return (
-          <Link
-            key={item.label}
-            href={item.href}
-            className={`navLink ${
-              item.active ? "navLinkActive" : ""
-            }`}
-            aria-current={item.active ? "page" : undefined}
-          >
-            <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
-            <span>{item.label}</span>
-          </Link>
-        );
-      })}
-    </div>
-  ))}
-</nav>
-
-<Link href="/support" className="supportLink">
-  <Headset size={19} strokeWidth={1.8} />
-  <span>Support</span>
-</Link>
-
-        <div className="sidebarFooter">
-          <span className="footerBrand">LOBII</span>
-          <span className="footerCaption">
-            Restaurant operations platform
-          </span>
-        </div>
-      </aside>
-
-      {/* Main content */}
-      <section className="mainContent">
-        <header className="topbar">
-          <div>
-            <span className="breadcrumb">Workspace / Overview</span>
-            <h1>Business overview</h1>
-          </div>
-
-          <div className="topbarActions">
-            <span className="connectionLabel">
-              Analytics overview
-            </span>
-
-            <button
-              type="button"
-              className="refreshButton"
-              onClick={() => void loadOverview()}
-              disabled={loading}
-            >
-              {loading ? "Refreshing..." : "Refresh"}
-            </button>
-          </div>
-        </header>
-
-        <div className="pageContent">
-          {/* Welcome */}
-          <section className="welcomeSection">
+        <div className="dashboard-content">
+          <div className="dashboard-page-heading">
             <div>
-              <span className="eyebrow">RESTAURANT OPERATIONS</span>
-              <h2>Your business at a glance</h2>
+              <h2>Overview</h2>
               <p>
-                Monitor your restaurant performance using information from
-                your connected business records.
+                Monitor your restaurant&apos;s performance and activity.
               </p>
             </div>
-          </section>
 
-          {/* Error */}
+            <button
+              className="dashboard-date-button"
+              onClick={() => void refresh()}
+              disabled={loading || refreshing}
+            >
+              <RefreshCw 
+              size={15}
+              className={refreshing ? "refresh-icon-spinning": ""}
+               />
+               {refreshing ? "Refreshing...": "Refresh"}
+              
+            </button>
+          </div>
+
           {error && (
-            <section className="errorPanel" role="alert">
-              <div>
-                <strong>Dashboard information unavailable</strong>
-                <p>{error}</p>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => void loadOverview()}
-                disabled={loading}
-              >
-                Try again
+            <div className="dashboard-error" role="alert">
+              <p>{error}</p>
+              <button onClick={() => void refresh()}>
+                
               </button>
-            </section>
+            </div>
           )}
 
-          {/* Main metrics */}
-          <section
-            className="metricsGrid"
-            aria-label="Business metrics"
-            aria-busy={loading}
-          >
-            {loading ? (
-              <DashboardSkeleton />
-            ) : overview ? (
-              <>
-                <MetricCard
-                  label="Net revenue"
-                  value={formatKES(overview.revenue.netRevenue)}
-                  description="Verified payments less completed refunds"
-                />
-
-                <MetricCard
-                  label="Orders received"
-                  value={formatNumber(overview.orders.total)}
-                  description="Orders recorded in the reporting period"
-                />
-
-                <MetricCard
-                  label="Average order value"
-                  value={formatKES(overview.orders.averageOrderValue)}
-                  description="Based on served orders"
-                />
-
-                <MetricCard
-                  label="Outstanding balance"
-                  value={formatKES(overview.outstanding.currentBalance)}
-                  description="Current open and partially paid bills"
-                />
-              </>
-            ) : !error ? (
-              <div className="emptyPanel">
-                <strong>No overview information available</strong>
-                <p>
-                  The analytics service did not return dashboard information.
-                </p>
-              </div>
-            ) : null}
-          </section>
-
-          {/* Analytics sections */}
-          {overview && !loading && (
+          {loading ? (
+            <div className="dashboard-loading">
+              Loading restaurant data...
+            </div>
+          ) : (
             <>
-              <section className="panel">
-                <div className="panelHeader">
-                  <div>
-                    <span className="eyebrow">REPORTING PERIOD</span>
-                    <h2>Revenue and order summary</h2>
-                  </div>
+              {/* Live summary cards */}
+              <section className="dashboard-stats">
+                {stats.map((stat) => {
+                  const Icon = stat.icon;
 
-                  <span className="periodLabel">
-                    {formatPeriod(overview.period)}
-                  </span>
-                </div>
+                  return (
+                    <article className="stat-card" key={stat.title}>
+                      <div className="stat-card-top">
+                        <span>{stat.title}</span>
 
-                <div className="summaryGrid">
-                  <div className="summaryItem">
-                    <span>Gross payments</span>
-                    <strong>
-                      {formatKES(overview.revenue.grossPayments)}
-                    </strong>
-                  </div>
+                        <div className="stat-icon">
+                          <Icon size={20} />
+                        </div>
+                      </div>
 
-                  <div className="summaryItem">
-                    <span>Completed refunds</span>
-                    <strong>
-                      {formatKES(overview.revenue.completedRefunds)}
-                    </strong>
-                  </div>
+                      <h3>{stat.value}</h3>
 
-                  <div className="summaryItem">
-                    <span>Served orders</span>
-                    <strong>{formatNumber(overview.orders.served)}</strong>
-                  </div>
-
-                  <div className="summaryItem">
-                    <span>Non-cancelled orders</span>
-                    <strong>
-                      {formatNumber(overview.orders.nonCancelled)}
-                    </strong>
-                  </div>
-                </div>
+                      <div className="stat-change stat-change-neutral">
+                        <span>{stat.description}</span>
+                      </div>
+                    </article>
+                  );
+                })}
               </section>
 
-              <section className="contentGrid">
-                {/* Payment breakdown */}
-                <article className="panel">
-                  <div className="panelHeader">
+              {/* Main dashboard grid */}
+              <section className="dashboard-grid">
+                {/* Sales overview */}
+                <article className="dashboard-panel sales-panel">
+                  <div className="panel-heading">
                     <div>
-                      <span className="eyebrow">TRANSACTIONS</span>
-                      <h2>Payment breakdown</h2>
+                      <h3>Sales Overview</h3>
+                      <p>Net revenue from recorded payments</p>
                     </div>
+
+                    <button
+                      className="panel-menu-button"
+                      onClick={() => void refresh()}
+                      aria-label="Refresh sales data"
+                    >
+                      <MoreHorizontal size={20} />
+                    </button>
                   </div>
 
-                  {overview.paymentBreakdown.length > 0 ? (
-                    <div className="paymentList">
-                      {overview.paymentBreakdown.map((payment) => (
-                        <div
-                          className="paymentRow"
-                          key={payment.method}
-                        >
-                          <div>
-                            <strong>{payment.method}</strong>
-                            <span>
-                              {formatNumber(payment.transactionCount)}{" "}
-                              transactions
-                            </span>
-                          </div>
-
-                          <strong>{formatKES(payment.amount)}</strong>
-                        </div>
-                      ))}
+                  {salesTrends.length === 0 ? (
+                    <div className="dashboard-empty">
+                      No sales trend data is available yet.
                     </div>
                   ) : (
-                    <div className="emptyState">
-                      No completed payment records for this period.
+                    <div className="sales-chart-placeholder">
+                      <div className="chart-y-labels">
+                        <span>{formatCurrency(maxRevenue)}</span>
+                        <span>{formatCurrency(maxRevenue * 0.75)}</span>
+                        <span>{formatCurrency(maxRevenue * 0.5)}</span>
+                        <span>{formatCurrency(maxRevenue * 0.25)}</span>
+                        <span>KES 0</span>
+                      </div>
+
+                      <div className="chart-bars">
+                        {salesTrends.map((trend) => {
+                          const height =
+                            maxRevenue > 0
+                              ? (trend.netRevenue / maxRevenue) * 100
+                              : 0;
+
+                          return (
+                            <div
+                              className="chart-bar-column"
+                              key={trend.date}
+                              title={`${trend.date}: ${formatCurrency(
+                                trend.netRevenue
+                              )}`}
+                            >
+                              <div
+                                className="chart-bar"
+                                style={{
+                                  height: `${Math.max(height, 0)}%`,
+                                }}
+                              />
+
+                              <span>
+                                {new Date(
+                                  `${trend.date.slice(0, 10)}T12:00:00`
+                                ).toLocaleDateString("en-KE", {
+                                  weekday: "short",
+                                  timeZone: "Africa/Nairobi",
+                                })}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  <p className="chart-note">
+                    Revenue values are loaded from the analytics API.
+                  </p>
+                </article>
+
+                {/* Table status */}
+                <article className="dashboard-panel table-status-panel">
+                  <div className="panel-heading">
+                    <div>
+                      <h3>Table Status</h3>
+                      <p>Current seating activity</p>
+                    </div>
+
+                    <button
+                      className="panel-menu-button"
+                      onClick={() => void refresh()}
+                      aria-label="Refresh table status"
+                    >
+                      <MoreHorizontal size={20} />
+                    </button>
+                  </div>
+
+                  {totalTables === 0 ? (
+                    <div className="dashboard-empty">
+                      No restaurant tables have been configured.
+                    </div>
+                  ) : (
+                    <div className="table-status-content">
+                      <div
+                        className="occupancy-ring"
+                        style={{
+                          background: `conic-gradient(
+                            var(--blue, #243f78) ${occupancy}%,
+                            var(--border, #e4e6eb) ${occupancy}% 100%
+                          )`,
+                        }}
+                      >
+                        <div>
+                          <strong>{occupancy}%</strong>
+                          <span>Occupied</span>
+                        </div>
+                      </div>
+
+                      <div className="table-legend">
+                        <div>
+                          <span className="legend-dot occupied" />
+                          <span>Occupied</span>
+                          <strong>{occupiedTables}</strong>
+                        </div>
+
+                        <div>
+                          <span className="legend-dot available" />
+                          <span>Available</span>
+                          <strong>{availableTables}</strong>
+                        </div>
+
+                        <div>
+                          <span className="legend-dot reserved" />
+                          <span>Reserved</span>
+                          <strong>{reservedTables}</strong>
+                        </div>
+                      </div>
                     </div>
                   )}
                 </article>
 
-                {/* Outstanding balances */}
-                <article className="panel">
-                  <div className="panelHeader">
+                {/* Recent orders */}
+                <article className="dashboard-panel orders-panel">
+                  <div className="panel-heading">
                     <div>
-                      <span className="eyebrow">BILLING</span>
-                      <h2>Outstanding balances</h2>
+                      <h3>Recent Orders</h3>
+                      <p>Latest orders from your restaurant</p>
                     </div>
+
+                    <button
+                      className="text-action"
+                      onClick={() => void refresh()}
+                    >
+                      Refresh
+                    </button>
                   </div>
 
-                  <div className="balanceBlock">
-                    <span>Current outstanding balance</span>
+                  <div className="orders-table-wrapper">
+                    <table className="orders-table">
+                      <thead>
+                        <tr>
+                          <th>Order</th>
+                          <th>Table</th>
+                          <th>Items</th>
+                          <th>Amount</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
 
-                    <strong>
-                      {formatKES(overview.outstanding.currentBalance)}
-                    </strong>
+                      <tbody>
+                        {recentOrders.length === 0 ? (
+                          <tr>
+                            <td colSpan={5}>
+                              No orders have been recorded yet.
+                            </td>
+                          </tr>
+                        ) : (
+                          recentOrders.map((order) => {
+                            const itemNames = order.items
+                              .map(
+                                (item) =>
+                                  `${item.quantity} × ${item.itemName}`
+                              )
+                              .join(", ");
 
-                    <p>
-                      Newly created outstanding balance in this reporting
-                      period:{" "}
-                      <b>
-                        {formatKES(
-                          overview.outstanding.periodCreatedBalance
+                            const tableNumber =
+                              order.session?.table?.tableNumber ?? "—";
+
+                            return (
+                              <tr key={order.id}>
+                                <td>{order.orderNumber}</td>
+                                <td>{tableNumber}</td>
+                                <td>{itemNames || "No items"}</td>
+                                <td>
+                                  {formatCurrency(order.totalAmount)}
+                                </td>
+                                <td>
+                                  <span
+                                    className={`order-status status-${getStatusClass(
+                                      order.status
+                                    )}`}
+                                  >
+                                    {order.status.replaceAll("_", " ")}
+                                  </span>
+                                </td>
+                              </tr>
+                            );
+                          })
                         )}
-                      </b>
-                    </p>
+                      </tbody>
+                    </table>
                   </div>
+                </article>
+
+                {/* Kitchen and bar queue */}
+                <article className="dashboard-panel kitchen-panel">
+                  <div className="panel-heading">
+                    <div>
+                      <h3>Kitchen & Bar Queue</h3>
+                      <p>Current preparation activity</p>
+                    </div>
+
+                    <ChefHat size={21} />
+                  </div>
+
+                  <div className="kitchen-order-list">
+                    {queueItems.length === 0 ? (
+                      <div className="dashboard-empty">
+                        No items are currently in the preparation queue.
+                      </div>
+                    ) : (
+                      queueItems.map((item) => (
+                        <div className="kitchen-order" key={item.id}>
+                          <div className="kitchen-order-info">
+                            <strong>
+                              {item.order.orderNumber}
+                            </strong>
+
+                            <span>
+                              {item.quantity} × {item.itemName}
+                            </span>
+
+                            <small>
+                              {item.station} ·{" "}
+                              {item.preparationStatus.replaceAll(
+                                "_",
+                                " "
+                              )}
+                            </small>
+                          </div>
+
+                          <div className="kitchen-order-time">
+                            <Timer size={14} />
+                            <span>{formatDate(item.createdAt)}</span>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+
+                  <button
+                    className="kitchen-view-button"
+                    onClick={() => void refresh()}
+                  >
+                    <RefreshCw size={16} />
+                    Refresh queue
+                  </button>
                 </article>
               </section>
             </>
           )}
-
-          {/* Operational workspace */}
-          <section className="panel">
-            <div className="panelHeader">
-              <div>
-                <span className="eyebrow">RESTAURANT OPERATIONS</span>
-                <h2>Operational workspace</h2>
-              </div>
-            </div>
-
-            <div className="unavailableGrid">
-              <div className="unavailableItem">
-                <strong>Recent orders</strong>
-                <span>
-                  Order information is not yet connected to this overview.
-                </span>
-              </div>
-
-              <div className="unavailableItem">
-                <strong>Table activity</strong>
-                <span>
-                  Table occupancy information is not yet connected to this
-                  overview.
-                </span>
-              </div>
-
-              <div className="unavailableItem">
-                <strong>Kitchen and bar</strong>
-                <span>
-                  Preparation queue information is not yet connected to this
-                  overview.
-                </span>
-              </div>
-            </div>
-          </section>
-
-          {/* Footer */}
-          <footer className="pageFooter">
-            <span>LOBII</span>
-            <span>Restaurant operations management</span>
-          </footer>
         </div>
-      </section>
-    </main>
+      </main>
+    </div>
   );
 }
