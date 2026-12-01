@@ -1,0 +1,301 @@
+
+:root {
+  --lobii-burgundy: #790d12;
+  --lobii-burgundy-dark: #62090d;
+  --lobii-burgundy-light: #a51f29;
+  --lobii-cream: #faf5ef;
+  --lobii-white: #ffffff;
+  --lobii-text: #25212a;
+  --lobii-muted: #d9bfc0;
+  --lobii-sidebar-width: 292px;
+}
+
+.lobii-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  width: var(--lobii-sidebar-width);
+  height: 100dvh;
+  background: linear-gradient(
+    180deg,
+    var(--lobii-burgundy) 0%,
+    var(--lobii-burgundy-dark) 100%
+  );
+  color: var(--lobii-white);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.lobii-sidebar-brand {
+  position: relative;
+  padding: 30px 24px 26px;
+  text-align: center;
+}
+
+.lobii-brand-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--lobii-white);
+  text-decoration: none;
+}
+
+.lobii-brand-logo {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.lobii-brand-name {
+  font-size: 35px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.lobii-brand-subtitle {
+  margin: 8px 0 0;
+  color: #f5e2df;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.lobii-sidebar-navigation {
+  flex: 1;
+  padding: 8px 14px 24px;
+}
+
+.lobii-sidebar-section {
+  margin-bottom: 14px;
+}
+
+.lobii-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 49px;
+  padding: 0 18px;
+  border-radius: 11px;
+  color: #fff8f5;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.lobii-sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--lobii-white);
+}
+
+.lobii-sidebar-link.is-active {
+  background: var(--lobii-cream);
+  color: var(--lobii-burgundy);
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(30, 0, 0, 0.08);
+}
+
+.lobii-sidebar-icon {
+  flex-shrink: 0;
+}
+
+.lobii-sidebar-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 43px;
+  padding: 0 18px;
+  border: 0;
+  background: transparent;
+  color: #e9d2d1;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.lobii-sidebar-group.group-active {
+  color: var(--lobii-white);
+}
+
+.lobii-sidebar-chevron {
+  transition: transform 180ms ease;
+}
+
+.lobii-sidebar-chevron.collapsed {
+  transform: rotate(-90deg);
+}
+
+.lobii-sidebar-group-items {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lobii-sidebar-bottom {
+  margin: 0 24px;
+  padding: 20px 0 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.lobii-sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.lobii-profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--lobii-cream);
+  color: var(--lobii-burgundy);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.lobii-profile-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.lobii-profile-name {
+  overflow: hidden;
+  color: var(--lobii-white);
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lobii-profile-role {
+  color: #e8caca;
+  font-size: 12px;
+}
+
+.lobii-sidebar-logout {
+  width: 100%;
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--lobii-white);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.lobii-sidebar-logout:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.lobii-sidebar-mobile-toggle,
+.lobii-sidebar-close,
+.lobii-sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .lobii-sidebar {
+    transform: translateX(-100%);
+    transition: transform 220ms ease;
+  }
+
+  .lobii-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .lobii-sidebar-mobile-toggle {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #eadbd6;
+    border-radius: 10px;
+    background: var(--lobii-white);
+    color: var(--lobii-burgundy);
+    cursor: pointer;
+  }
+
+  .lobii-sidebar-close {
+    position: absolute;
+    top: 18px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--lobii-white);
+    cursor: pointer;
+  }
+
+  .lobii-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    display: block;
+    border: 0;
+    background: rgba(25, 10, 10, 0.45);
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --lobii-sidebar-width: min(292px, 86vw);
+  }
+
+  .lobii-sidebar-brand {
+    padding-top: 25px;
+  }
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  padding: 22px 20px;
+  margin-bottom: 20px;
+}
+
+.sidebar-brand-link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.sidebar-logo {
+  display: block;
+  width: 155px;
+  height: auto;
+  max-height: 65px;
+  object-fit: contain;
+}

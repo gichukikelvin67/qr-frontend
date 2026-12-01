@@ -2,7 +2,9 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
+
 import {
   Mail,
   LockKeyhole,
@@ -14,28 +16,59 @@ import {
   Store,
 } from "lucide-react";
 
+import { login } from "@/services/auth.service";
 import "./login.css";
 
 export default function LoginPage() {
+  const router = useRouter();
+
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [restaurantSlug, setRestaurantSlug] = useState("");
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleSubmit(
+    event: React.FormEvent<HTMLFormElement>
+  ) {
     event.preventDefault();
+    setError("");
 
     if (!acceptedTerms) {
-      alert("Please agree to the Terms & Conditions and Privacy Policy.");
+      setError(
+        "Please agree to the Terms & Conditions and Privacy Policy."
+      );
       return;
     }
 
-    // Connect this form to your authentication API later.
-    alert("Login form is ready. Authentication will be connected next.");
+    try {
+      setLoading(true);
+
+      await login({
+        restaurantSlug:restaurantSlug.trim(),
+        email: email.trim(),
+        password,
+      });
+
+      router.replace("/dashboard");
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Unable to sign in. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
     <main className="login-page">
-      {/* Restaurant photography and brand section */}
       <section className="login-visual">
         <div className="login-visual-content">
           <Link href="/" className="login-brand">
@@ -52,7 +85,6 @@ export default function LoginPage() {
               Management
             </h1>
 
-            
             <p className="login-tagline">
               Manage. Serve. Grow.
             </p>
@@ -96,7 +128,6 @@ export default function LoginPage() {
         </div>
       </section>
 
-      {/* Login form */}
       <section className="login-form-section">
         <div className="login-card">
           <Link href="/" className="login-card-brand">
@@ -113,7 +144,26 @@ export default function LoginPage() {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="login-form">
+          <form
+            onSubmit={handleSubmit}
+            className="login-form"
+          >
+
+            <div className="login-input-group">
+  <Store className="login-input-icon" />
+
+  <input
+    type="text"
+    name="restaurantSlug"
+    placeholder="Restaurant identifier"
+    autoComplete="organization"
+    value={restaurantSlug}
+    onChange={(event) =>
+      setRestaurantSlug(event.target.value)
+    }
+    required
+  />
+</div>
             <div className="login-input-group">
               <Mail className="login-input-icon" />
 
@@ -122,6 +172,10 @@ export default function LoginPage() {
                 name="email"
                 placeholder="Email address"
                 autoComplete="email"
+                value={email}
+                onChange={(event) =>
+                  setEmail(event.target.value)
+                }
                 required
               />
             </div>
@@ -134,15 +188,23 @@ export default function LoginPage() {
                 name="password"
                 placeholder="Password"
                 autoComplete="current-password"
+                value={password}
+                onChange={(event) =>
+                  setPassword(event.target.value)
+                }
                 required
               />
 
               <button
                 type="button"
                 className="login-password-toggle"
-                onClick={() => setShowPassword(!showPassword)}
+                onClick={() =>
+                  setShowPassword(!showPassword)
+                }
                 aria-label={
-                  showPassword ? "Hide password" : "Show password"
+                  showPassword
+                    ? "Hide password"
+                    : "Show password"
                 }
               >
                 {showPassword ? <EyeOff /> : <Eye />}
@@ -189,8 +251,18 @@ export default function LoginPage() {
               </span>
             </label>
 
-            <button type="submit" className="login-submit">
-              Sign In
+            {error && (
+              <p className="login-error" role="alert">
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="login-submit"
+              disabled={loading}
+            >
+              {loading ? "Signing in..." : "Sign In"}
             </button>
 
             <div className="login-divider">
@@ -211,7 +283,9 @@ export default function LoginPage() {
               Don&apos;t have an account?
               <Link href="/register">
                 Create account
-                <span className="login-register-arrow">›</span>
+                <span className="login-register-arrow">
+                  ›
+                </span>
               </Link>
             </p>
           </form>

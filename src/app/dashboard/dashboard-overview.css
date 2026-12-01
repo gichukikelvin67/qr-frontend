@@ -1,0 +1,534 @@
+
+/* =========================================
+   LOBII DASHBOARD OVERVIEW
+========================================= */
+
+.lobii-overview {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  color: #29242a;
+  font-family: inherit;
+}
+
+/* Header */
+
+.lobii-overview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.lobii-eyebrow {
+  margin: 0 0 9px;
+  color: #8a2027;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.lobii-overview-header h1 {
+  margin: 0;
+  color: #29242a;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.lobii-header-description {
+  margin: 9px 0 0;
+  color: #777078;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.lobii-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lobii-date {
+  padding: 11px 15px;
+  border: 1px solid #e9e0da;
+  border-radius: 10px;
+  background: #fff;
+  color: #655d62;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Welcome Banner */
+
+.lobii-welcome-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 220px;
+  margin-bottom: 26px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #790d12;
+  color: #fff;
+}
+
+.lobii-banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  padding: 36px 40px;
+}
+
+.lobii-banner-label {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: #f0d4cb;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.lobii-banner-content h2 {
+  margin: 0;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.lobii-banner-content p {
+  max-width: 390px;
+  margin: 12px 0 0;
+  color: #f3ded9;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.lobii-banner-image {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 46%;
+  height: 100%;
+}
+
+.lobii-banner-image::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    90deg,
+    #790d12 0%,
+    rgba(121, 13, 18, 0.55) 35%,
+    rgba(121, 13, 18, 0.05) 100%
+  );
+}
+
+.lobii-banner-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Summary Cards */
+
+.lobii-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.lobii-summary-card {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid #ebe3dd;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(48, 27, 20, 0.025);
+}
+
+.lobii-summary-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lobii-summary-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #f8ece8;
+  color: #790d12;
+}
+
+.lobii-summary-label {
+  color: #716970;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lobii-summary-card h2 {
+  margin: 23px 0 8px;
+  color: #29242a;
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.lobii-summary-card p {
+  margin: 0;
+  color: #8a8288;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Main Dashboard Grid */
+
+.lobii-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+.lobii-panel {
+  min-width: 0;
+  padding: 25px;
+  border: 1px solid #ebe3dd;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(48, 27, 20, 0.025);
+}
+
+.lobii-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.lobii-panel-heading h3 {
+  margin: 0;
+  color: #29242a;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.lobii-panel-heading p {
+  margin: 7px 0 0;
+  color: #8a8288;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.lobii-panel-heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #790d12;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.lobii-panel-heading a:hover {
+  color: #a51f29;
+}
+
+/* Empty States */
+
+.lobii-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 205px;
+  padding: 25px;
+  text-align: center;
+}
+
+.lobii-empty-state.compact {
+  min-height: 150px;
+}
+
+.lobii-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 15px;
+  border-radius: 15px;
+  background: #f8efeb;
+  color: #790d12;
+}
+
+.lobii-empty-state h4 {
+  margin: 0;
+  color: #393139;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.lobii-empty-state p {
+  max-width: 280px;
+  margin: 9px 0 0;
+  color: #8a8288;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Order Stations */
+
+.lobii-station-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.lobii-station-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 0;
+  border-bottom: 1px solid #f0eae5;
+  color: inherit;
+  text-decoration: none;
+}
+
+.lobii-station-row:first-child {
+  padding-top: 4px;
+}
+
+.lobii-station-row:last-child {
+  padding-bottom: 4px;
+  border-bottom: 0;
+}
+
+.lobii-station-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #f8ece8;
+  color: #790d12;
+}
+
+.lobii-station-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.lobii-station-details strong {
+  color: #393139;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lobii-station-details small {
+  color: #8a8288;
+  font-size: 11px;
+}
+
+.lobii-station-row > svg {
+  color: #a49a9f;
+  transition: color 160ms ease;
+}
+
+.lobii-station-row:hover > svg {
+  color: #790d12;
+}
+
+/* Quick Actions */
+
+.lobii-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.lobii-quick-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #eee5df;
+  border-radius: 11px;
+  background: #fffdfb;
+  color: #393139;
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.lobii-quick-action:hover {
+  border-color: #d9b7b3;
+  background: #fbf3ef;
+}
+
+.lobii-quick-action > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #f8ece8;
+  color: #790d12;
+}
+
+.lobii-quick-action strong {
+  flex: 1;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lobii-quick-action > svg {
+  flex-shrink: 0;
+  color: #a49a9f;
+}
+
+/* Responsive */
+
+@media (max-width: 1200px) {
+  .lobii-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lobii-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .lobii-overview-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .lobii-header-actions {
+    width: 100%;
+  }
+
+  .lobii-date {
+    width: 100%;
+    text-align: center;
+  }
+
+  .lobii-welcome-banner {
+    min-height: 245px;
+  }
+
+  .lobii-banner-content {
+    padding: 28px 24px;
+  }
+
+  .lobii-banner-image {
+    width: 100%;
+    opacity: 0.35;
+  }
+
+  .lobii-banner-image::after {
+    background: rgba(121, 13, 18, 0.5);
+  }
+
+  .lobii-summary-grid {
+    gap: 12px;
+  }
+
+  .lobii-summary-card {
+    padding: 17px;
+  }
+
+  .lobii-summary-card h2 {
+    margin-top: 17px;
+    font-size: 25px;
+  }
+
+  .lobii-panel {
+    padding: 19px;
+  }
+
+  .lobii-quick-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .lobii-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lobii-summary-card {
+    padding: 20px;
+  }
+}
+
+.lobii-recent-orders {
+  display: flex;
+  flex-direction: column;
+}
+
+.lobii-recent-order {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border, #e4e6eb);
+  color: inherit;
+  text-decoration: none;
+}
+
+.lobii-recent-order:last-child {
+  border-bottom: none;
+}
+
+.lobii-recent-order-details,
+.lobii-recent-order-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lobii-recent-order-details strong,
+.lobii-recent-order-meta strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lobii-recent-order-details span,
+.lobii-order-status {
+  color: var(--muted, #727986);
+  font-size: 12px;
+}
+
+.lobii-recent-order-meta {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.lobii-recent-order:hover {
+  background: rgba(120, 47, 59, 0.03);
+}
+

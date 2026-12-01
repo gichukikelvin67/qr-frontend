@@ -9,7 +9,7 @@ export async function login(
   credentials: LoginCredentials
 ): Promise<LoginResponse["data"]> {
   const response = await apiRequest<LoginResponse>(
-    "/api/auth/login",
+    "/auth/login",
     {
       method: "POST",
       body: JSON.stringify(credentials),
