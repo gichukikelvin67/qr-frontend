@@ -1,5 +1,10 @@
+
 import { apiRequest } from "@/lib/api";
-import { setAccessToken } from "@/lib/auth-session";
+import {
+  setAccessToken,
+  clearAccessToken,
+} from "@/lib/auth-session";
+
 import type {
   LoginCredentials,
   LoginResponse,
@@ -17,10 +22,23 @@ export async function login(
   );
 
   if (!response.success || !response.data?.accessToken) {
-    throw new Error("Login failed. Please check your details and try again.");
+    throw new Error(
+      "Login failed. Please check your details and try again."
+    );
   }
 
   setAccessToken(response.data.accessToken);
 
   return response.data;
+}
+
+export async function logout(): Promise<void> {
+  try {
+    await apiRequest("/auth/logout", {
+      method: "POST",
+    });
+  } finally {
+    // Clear the local session even if the server request fails.
+    clearAccessToken();
+  }
 }

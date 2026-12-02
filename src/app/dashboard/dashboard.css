@@ -21,3 +21,14 @@
     padding: 72px 14px 20px;
   }
 }
+
+.lobii-session-loading {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--page, #f6f7f9);
+  color: var(--ink, #252b35);
+  font-size: 14px;
+  font-weight: 500;
+}
